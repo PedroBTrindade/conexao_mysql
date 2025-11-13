@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="pt-br" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <title>Cadastro MySQL</title>
+</head>
+<body>
+<div style="width: 500px; margin: 20px auto; padding: 20px; border: 1px solid #ccc;">
+  <h2>Cadastrar Novo Usuário</h2>
+  <form action="/salvar" method="POST">
+    <div>
+      <label>Nome:</label>
+      <input type="text" name="nome" required>
+    </div>
+    <div>
+      <label>Email:</label>
+      <input type="email" name="email" required>
+    </div>
+    <button type="submit">Salvar</button>
+  </form>
+  <hr>
+  <h2>Buscar Usuário</h2>
+  <form action="/" method="GET">
+    <label>Nome:</label>
+    <input type="text" name="nome" th:value="${nomeBusca}">
+    <button type="submit">Buscar</button>
+  </form>
+  <hr>
+  <h2>Usuários Cadastrados</h2>
+  <table border="1" width="100%">
+    <thead>
+    <tr>
+      <th>ID</th>
+      <th>Nome</th>
+      <th>Email</th>
+      <th>Ações</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:each="user : ${usuarios}">
+      <td th:text="${user.id}">1</td>
+      <td th:text="${user.nome}">Nome Padrão</td>
+      <td th:text="${user.email}">email@padrao.com</td>
+      <td>
+        <a th:href="@{/excluir/{id}(id=${user.id})}">
+          Excluir
+
+        </a>
+      </td>
+    </tr>
+    </tbody>
+  </table>
+</div>
+</body>
+</html>
